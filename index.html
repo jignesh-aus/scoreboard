@@ -1044,6 +1044,16 @@
       #scoreboardLivePanel .live-team-card { margin:0 !important; height:100%; }
     }
 
+
+    /* Reduce unused space above the fixed bottom navigation on mobile. */
+    @media (max-width: 600px) {
+      #page-match,
+      #page-scoreboard {
+        padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important;
+        min-height: 0 !important;
+      }
+      #scoreboardLivePanel { padding-bottom: 4px !important; }
+    }
   </style>
 </head>
 <body data-theme="light">
