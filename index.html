@@ -729,7 +729,7 @@
       transform:scale(1.03);
     }
 
-    /* MATCH DAY UI REFRESH — presentation only; scoring and Firebase logic remain unchanged */
+    /* MATCH DAY UI REFRESH â presentation only; scoring and Firebase logic remain unchanged */
     :root { --bg-color:#081321; --text-color:#f4f8ff; --card-bg-a:#12243a; --card-bg-b:#0f1e31; --players-bg:#1c3450; --accent:#38bdf8; --border-color:#2c4662; --stat-bg:#142a42; --button-bg:#1d3550; --button-bg-hover:#294866; --winner-bg:#fde047; }
     body { background:radial-gradient(ellipse at 50% -20%,#173b5b 0%,#081321 56%); background-attachment:fixed; }
     .page { width:min(100%,560px); box-sizing:border-box; padding:12px 14px 118px; margin:0 auto; }
@@ -946,7 +946,105 @@
       #scoreboardLivePanel .over-dots { min-height:20px !important; gap:2px !important; }
       #page-scoreboard { overflow-y:hidden !important; }
     }
-</style>
+
+
+    /* MOBILE RESPONSIVE SCOREBOARD REFINEMENT
+       Presentation-only overrides. Scoring and Firebase JavaScript are unchanged. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-height:100%; width:100%; overflow-x:hidden; }
+    body { min-height:100%; width:100%; overflow-x:hidden; }
+    .page {
+      width:100% !important;
+      max-width:760px !important;
+      margin:0 auto !important;
+      padding:8px 12px calc(104px + env(safe-area-inset-bottom)) !important;
+      overflow:visible !important;
+    }
+    #page-match, #page-scoreboard { overflow:visible !important; }
+    #scoreboardLivePanel { overflow:visible !important; padding-bottom:12px !important; }
+    .team, .live-team-card { width:100%; min-width:0; }
+    .stats-row { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px !important; }
+    .stat-box { min-width:0 !important; padding:8px 3px !important; }
+    .stat-label { font-size:clamp(9px,2.5vw,11px) !important; letter-spacing:.1px !important; }
+    .stat-value, [data-score-tile], [data-overs],
+    #scoreboardLivePanel #liveScoreA, #scoreboardLivePanel #liveScoreB,
+    #scoreboardLivePanel #liveOversA, #scoreboardLivePanel #liveOversB {
+      font-size:clamp(19px,5.5vw,27px) !important;
+      line-height:1.12 !important;
+      overflow-wrap:anywhere;
+    }
+    .net-score-box .stat-value, [data-net-tile],
+    #scoreboardLivePanel .net-score-box .stat-value {
+      font-size:clamp(23px,6.2vw,31px) !important;
+      line-height:1.08 !important;
+    }
+    .over-layout {
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr) !important;
+      align-items:start !important;
+      gap:5px !important;
+      min-width:0;
+    }
+    .over-left, .over-right { min-width:0 !important; width:auto !important; flex:none !important; }
+    .over-center { min-width:0 !important; width:100% !important; }
+    .over-block { min-width:0; }
+    .over-dots {
+      display:flex !important;
+      flex-wrap:wrap !important;
+      justify-content:center !important;
+      align-items:center;
+      gap:3px !important;
+      min-width:0;
+      min-height:24px !important;
+    }
+    .dot { width:clamp(18px,5vw,23px) !important; height:clamp(18px,5vw,23px) !important; flex:0 0 clamp(18px,5vw,23px) !important; font-size:clamp(10px,3vw,13px) !important; }
+    .live-chase-tile, #targetTile, #rrTile, #targetTile2, #rrTile2 {
+      min-width:0; padding:5px 2px !important; overflow-wrap:anywhere;
+    }
+    .live-chase-value, #targetValue, #targetValue2, #rrValue2 {
+      font-size:clamp(12px,3.4vw,16px) !important;
+    }
+    #scoreboardLivePanel .live-team-card {
+      padding:9px !important;
+      margin:7px 0 10px !important;
+      border:1px solid #d6dee8 !important;
+      border-radius:13px !important;
+    }
+    #scoreboardLivePanel .live-team-card h3 {
+      font-size:clamp(15px,4.2vw,19px) !important;
+      line-height:1.2 !important;
+      overflow-wrap:anywhere;
+      margin:0 0 7px !important;
+    }
+    #scoreboardLivePanel .stats-row { gap:5px !important; margin:5px 0 7px !important; }
+    #scoreboardLivePanel .stat-box { padding:7px 2px !important; }
+    #scoreboardLivePanel .over-layout { grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr) minmax(0,.8fr) !important; gap:4px !important; margin:4px 0 !important; }
+    #scoreboardLivePanel .over-title { font-size:clamp(9px,2.6vw,12px) !important; line-height:1.2; }
+    #scoreboardLivePanel .over-dots { gap:2px !important; }
+    .run-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px !important; }
+    .run-grid button { min-width:0; min-height:48px !important; padding:9px 3px !important; font-size:clamp(16px,4.5vw,20px) !important; }
+    .ball-type-actions { gap:6px !important; }
+    .ball-type-actions button { min-width:0; min-height:43px !important; padding:8px 3px !important; font-size:clamp(12px,3.5vw,15px) !important; }
+    #bottom-nav { left:8px !important; right:8px !important; width:auto !important; }
+    #scoreboardSummary { overflow-x:auto; }
+    #scoreboardSummary table { width:100%; min-width:0; table-layout:fixed; }
+    #scoreboardSummary th, #scoreboardSummary td { padding:6px 3px !important; font-size:clamp(10px,2.8vw,12px) !important; overflow-wrap:anywhere; }
+    @media (max-width:390px) {
+      .page { padding-left:8px !important; padding-right:8px !important; }
+      .team, .live-team-card { padding-left:5px !important; padding-right:5px !important; }
+      .over-layout { grid-template-columns:minmax(0,.7fr) minmax(0,2.6fr) minmax(0,.7fr) !important; gap:2px !important; }
+      #scoreboardLivePanel .over-layout { grid-template-columns:minmax(0,.7fr) minmax(0,2.6fr) minmax(0,.7fr) !important; }
+      .over-title { font-size:10px !important; }
+      #scoreboardLivePanel .stat-label { font-size:9px !important; }
+      .innings-tab, .match-innings-tab { padding:9px 2px !important; font-size:10px !important; }
+    }
+    @media (min-width:600px) {
+      .page { padding-left:18px !important; padding-right:18px !important; }
+      #scoreboardLivePanel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; align-items:start; }
+      #scoreboardLivePanel .live-team-card { margin:0 !important; height:100%; }
+    }
+
+  </style>
 </head>
 <body data-theme="light">
 <div id="notifyBanner"></div>
@@ -964,7 +1062,7 @@
 </div>
 <button id="scorerLoginToggle" data-public-nav class="scorer-login-toggle" type="button" aria-expanded="false">Scorer login show/hide</button>
 <div id="liveAccessPanel" style="display:none;position:relative;z-index:1;max-width:480px;margin:8px auto 4px;padding:8px;background:transparent;color:inherit;border:0;border-radius:0;font:14px Arial,sans-serif;box-sizing:border-box;">
-  <div id="liveAccessStatus" style="margin-bottom:8px;">Connecting to live scoreboard…</div>
+  <div id="liveAccessStatus" style="margin-bottom:8px;">Connecting to live scoreboardâ¦</div>
   <div id="scorerLoginFields" style="display:none;gap:6px;flex-wrap:wrap;">
     <input id="scorerEmail" type="text" autocomplete="username" placeholder="Login ID" value="admin" autocapitalize="none" spellcheck="false" style="min-width:0;flex:1;padding:8px;border-radius:5px;border:1px solid #94a3b8;">
     <input id="scorerPassword" type="password" autocomplete="current-password" placeholder="Password" style="min-width:0;flex:1;padding:8px;border-radius:5px;border:1px solid #94a3b8;">
@@ -1609,7 +1707,7 @@ function startMatch() {
   disableScoringButtons();
   setMatchInningsTab(1);
 
-  /* 🔥 FIX: SWAP TEAM BOXES WHEN TEAM B BATS FIRST */
+  /* ð¥ FIX: SWAP TEAM BOXES WHEN TEAM B BATS FIRST */
   const innings1 = document.getElementById("matchInnings1");
   const innings2 = document.getElementById("matchInnings2");
   const boxA = document.getElementById("teamABox");
@@ -1623,16 +1721,16 @@ function startMatch() {
     innings2.appendChild(boxB);
   }
 
-/* 🔥 FIX: MOVE TARGET + RR TILES TO THE CORRECT SECOND-INNINGS BOX */
+/* ð¥ FIX: MOVE TARGET + RR TILES TO THE CORRECT SECOND-INNINGS BOX */
 const targetTile2 = document.getElementById("targetTile2");
 const rrTile2 = document.getElementById("rrTile2");
 
 if (secondBattingSide === "A") {
-    // Team A bats second → tiles must be inside teamABox
+    // Team A bats second â tiles must be inside teamABox
     document.getElementById("teamABox").querySelector(".over-left").appendChild(targetTile2);
     document.getElementById("teamABox").querySelector(".over-right").appendChild(rrTile2);
 } else {
-    // Team B bats second → tiles must be inside teamBBox
+    // Team B bats second â tiles must be inside teamBBox
     document.getElementById("teamBBox").querySelector(".over-left").appendChild(targetTile2);
     document.getElementById("teamBBox").querySelector(".over-right").appendChild(rrTile2);
 }
@@ -1755,7 +1853,7 @@ function openCombinedSelector(needPair, needBowler, reason) {
 
   if (needPair) {
     pairSection.style.display = "block";
-    pairTitle.textContent = `Batting Pair – ${battingName}`;
+    pairTitle.textContent = `Batting Pair â ${battingName}`;
     pairBody.textContent = "Select the batters for this phase.";
 
     const teamPlayers = battingTeam === "A" ? playersA : playersB;
@@ -1798,7 +1896,7 @@ function openCombinedSelector(needPair, needBowler, reason) {
 
   if (needBowler) {
     bowlerSection.style.display = "block";
-    bowlerTitle.textContent = `Bowler – ${bowlingName}`;
+    bowlerTitle.textContent = `Bowler â ${bowlingName}`;
     bowlerBody.textContent = "Select the bowler for the next over.";
 
     const teamPlayers = bowlingTeam === "A" ? playersA : playersB;
@@ -2191,7 +2289,7 @@ function updateOverTiles() {
       ball.type === "run" ? ball.value :
       ball.type === "extra" ? "2wd" :
       ball.type === "wicket" ? "W" :
-      ball.type === "dot" ? "0" : "•";
+      ball.type === "dot" ? "0" : "â¢";
     currentOverDots.appendChild(d);
   });
 
@@ -2206,7 +2304,7 @@ function updateOverTiles() {
       ball.type === "run" ? ball.value :
       ball.type === "extra" ? "E" :
       ball.type === "wicket" ? "W" :
-      ball.type === "dot" ? "0" : "•";
+      ball.type === "dot" ? "0" : "â¢";
     prevOverDots.appendChild(d);
   });
 
@@ -2766,7 +2864,7 @@ function resetScoreboard(resetHome, stayOnPage) {
     showPage("home");
   }
 }
-/* FIREBASE LIVE SHARING — database rules must be configured separately. */
+/* FIREBASE LIVE SHARING â database rules must be configured separately. */
 (function setupLiveSharing(){
   const liveStatus = document.getElementById('liveAccessStatus');
   const loginFields = document.getElementById('scorerLoginFields');
@@ -2939,7 +3037,7 @@ function resetScoreboard(resetHome, stayOnPage) {
     liveDbRef.on('value',snap=>{
       if(snap.exists()) applySnapshot(snap.val());
       else if(isScorer) publishSnapshot();
-      else setStatus('Waiting for the scorer to start or publish a match…');
+      else setStatus('Waiting for the scorer to start or publish a matchâ¦');
     },err=>setStatus('Live connection error: '+err.message,true));
   }
   try{
@@ -2969,9 +3067,9 @@ function resetScoreboard(resetHome, stayOnPage) {
         return;
       }
       if(user.email && !isScorer) setStatus('Signed in with an unauthorised account. Viewing only.',true);
-      else if(isScorer) setStatus('Scorer signed in. Loading live match…');
+      else if(isScorer) setStatus('Scorer signed in. Loading live matchâ¦');
       else {
-        setStatus('Connected as viewer. Choose “Live Score” to view the live scoreboard.');
+        setStatus('Connected as viewer. Choose âLive Scoreâ to view the live scoreboard.');
         if (spectatorRequested) { showPage("scoreboard"); activateScoreboardTab("live"); }
       }
       startListener();
