@@ -1189,6 +1189,64 @@
     #page-match{
       padding-bottom:calc(34px + env(safe-area-inset-bottom)) !important;
     }
+
+
+/* VERSION 5: Keep chase tiles on either side of Current/Previous Over
+   on the spectator Scoreboard, matching the Match page layout. */
+#scoreboardLivePanel .over-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2.4fr) minmax(0, .8fr) !important;
+  align-items: start !important;
+  gap: 5px !important;
+}
+#scoreboardLivePanel .over-left {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+}
+#scoreboardLivePanel .over-center {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+#scoreboardLivePanel .over-right {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+}
+#scoreboardLivePanel .over-center .over-block {
+  margin-bottom: 8px !important;
+}
+#scoreboardLivePanel .over-center .over-block:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Match-page Target and RRR use the same highlighted tile treatment
+   and value sizing as the spectator Scoreboard chase tiles. */
+#page-match #targetTile2,
+#page-match #rrTile2 {
+  background: #facc15 !important;
+  color: #111827 !important;
+  border: 1px solid #eab308 !important;
+  border-radius: 8px !important;
+  padding: 6px 5px !important;
+  text-align: center !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18) !important;
+}
+#page-match #targetTile2 .over-title,
+#page-match #rrTile2 .over-title {
+  color: #111827 !important;
+  font-size: clamp(9px, 2.6vw, 12px) !important;
+  font-weight: 800 !important;
+}
+#page-match #targetValue2,
+#page-match #rrValue2 {
+  color: #111827 !important;
+  font-size: clamp(12px, 3.4vw, 16px) !important;
+  line-height: 1.2 !important;
+  font-weight: 900 !important;
+}
+
 </style>
 </head>
 <body data-theme="light">
