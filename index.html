@@ -1154,7 +1154,42 @@
         margin:2px 0 8px !important;
       }
     }
-  </style>
+  
+    /* Match innings handover and compact mobile scoring controls */
+    .match-innings-tabs{display:none !important;}
+    .innings-completed-banner{
+      margin:10px 0 14px;
+      padding:14px 12px;
+      border:2px solid #d69e00;
+      border-radius:12px;
+      background:#fff3b0;
+      color:#1f2937;
+      text-align:center;
+      font-size:clamp(14px,3.8vw,18px);
+      font-weight:900;
+      line-height:1.35;
+      box-shadow:0 2px 7px rgba(0,0,0,.12);
+    }
+    #page-match .run-grid button{
+      min-height:62px !important;
+      padding:10px 6px !important;
+      font-size:clamp(20px,5vw,26px) !important;
+    }
+    #page-match .ball-type-actions button{
+      min-height:58px !important;
+      padding:10px 8px !important;
+      font-size:clamp(16px,4.2vw,21px) !important;
+    }
+    #page-match #resetAll{
+      min-height:44px !important;
+      padding:8px 22px !important;
+      margin:12px auto 24px !important;
+      font-size:15px !important;
+    }
+    #page-match{
+      padding-bottom:calc(34px + env(safe-area-inset-bottom)) !important;
+    }
+</style>
 </head>
 <body data-theme="light">
 <div id="notifyBanner"></div>
@@ -1252,9 +1287,8 @@
     <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
   </audio>
 
-  <div class="match-innings-tabs">
-    <div class="match-innings-tab active" data-match-innings-tab="1">First Innings</div>
-    <div class="match-innings-tab disabled" data-match-innings-tab="2">Second Innings</div>
+  <div id="inningsCompletedBanner" class="innings-completed-banner" style="display:none;">
+    INNINGS COMPLETED â Tap anywhere to start the second innings
   </div>
 
   <div id="matchInnings1" class="innings-content active">
@@ -1812,6 +1846,8 @@ function startMatch() {
   inningsCompletedThisBall = false;
   secondInningsStarted = false;
   lastBowlerForNextOver = null;
+  const inningsBanner = document.getElementById("inningsCompletedBanner");
+  if (inningsBanner) inningsBanner.style.display = "none";
 
   initRunGrid();
   disableScoringButtons();
@@ -1892,40 +1928,22 @@ function disableScoringButtons() {
   document.querySelectorAll("[data-undo]").forEach(b => b.disabled = true);
 }
 
-/* MATCH INNINGS TABS */
+/* MATCH PAGE INNINGS VIEW */
 function setMatchInningsTab(innings) {
-  document.querySelectorAll(".match-innings-tab").forEach(tab => {
-    tab.classList.remove("active");
-  });
-  const tab1 = document.querySelector('.match-innings-tab[data-match-innings-tab="1"]');
-  const tab2 = document.querySelector('.match-innings-tab[data-match-innings-tab="2"]');
-
-  if (innings === 1) {
-    tab1.classList.add("active");
-  } else {
-    tab2.classList.remove("disabled");
-    tab2.classList.add("active");
-  }
-
   document.getElementById("matchInnings1").classList.toggle("active", innings === 1);
   document.getElementById("matchInnings2").classList.toggle("active", innings === 2);
 }
 
-document.querySelectorAll(".match-innings-tab").forEach(tab => {
-  tab.addEventListener("click", () => {
-    const innings = parseInt(tab.dataset.matchInningsTab);
-    if (innings === 2 && currentInnings === 1) return;
+document.getElementById("page-match").addEventListener("click", event => {
+  if (event.target.closest("#resetAll")) return;
+  if (Number(currentInnings) !== 2 || !inningsCompletedThisBall || secondInningsStarted) return;
 
-    if (innings === 2 && currentInnings === 2 && !secondInningsStarted) {
-      setMatchInningsTab(2);
-      disableScoringButtons();
-      openCombinedSelector(true, true, "innings");
-      secondInningsStarted = true;
-      return;
-    }
+  const banner = document.getElementById("inningsCompletedBanner");
+  if (banner) banner.style.display = "none";
 
-    setMatchInningsTab(innings);
-  });
+  switchInnings();
+  openCombinedSelector(true, true, "innings");
+  secondInningsStarted = true;
 });
 
 /* COMBINED SELECTOR */
@@ -2559,8 +2577,12 @@ function checkInningsCompletion() {
     if (Number(currentInnings) === 1) {
       notify("Innings Over");
       currentInnings = 2;
-      switchInnings();
-      return;
+      inningsCompletedThisBall = true;
+      secondInningsStarted = false;
+      const banner = document.getElementById("inningsCompletedBanner");
+      if (banner) banner.style.display = "block";
+      disableScoringButtons();
+          return;
     } else {
       endMatch();
     }
@@ -2593,7 +2615,7 @@ function switchInnings() {
   lastBowlerForNextOver = null;
 
   disableScoringButtons();
-  setMatchInningsTab(1);
+  setMatchInningsTab(2);
 
   document.getElementById("targetTile2").style.display = "block";
   document.getElementById("rrTile2").style.display = "block";
@@ -2909,6 +2931,8 @@ function resetScoreboard(resetHome, stayOnPage) {
   inningsCompletedThisBall = false;
   secondInningsStarted = false;
   lastBowlerForNextOver = null;
+  const inningsBanner = document.getElementById("inningsCompletedBanner");
+  if (inningsBanner) inningsBanner.style.display = "none";
 
   completedBattersA.clear();
   completedBattersB.clear();
